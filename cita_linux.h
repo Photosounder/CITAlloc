@@ -8,13 +8,6 @@
   #include <stdlib.h>
   #include <string.h>
 
-  #ifdef CITA_LINUX_IMPLEMENTATION
-    #include <errno.h>
-    #include <pthread.h>
-    #include <sys/mman.h>
-    #include <unistd.h>
-  #endif
-
   #ifndef CITA_TLS
     #define CITA_TLS _Thread_local
   #endif
@@ -84,6 +77,12 @@
   #ifndef __linux__
     #error cita_linux.h requires Linux
   #endif
+
+  // Included here rather than in the header part so that the implementation pass gets them after an earlier header-only include
+  #include <errno.h>
+  #include <pthread.h>
+  #include <sys/mman.h>
+  #include <unistd.h>
 
   #ifndef MAP_ANONYMOUS
     #error Enable MAP_ANONYMOUS with -D_DEFAULT_SOURCE or -D_GNU_SOURCE
