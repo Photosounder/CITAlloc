@@ -36,7 +36,15 @@
     #define realloc(p,s) cita_wasm_realloc((p), (s), __FILE_NAME__, __func__, __LINE__)
     
     extern size_t cita_wasm_alloc_enough_pattern(void **buffer, size_t needed_count, size_t alloc_count, size_t size_elem, double inc_ratio, uint8_t pattern, const char *filename, const char *func, int line);
-    #define alloc_enough(b, nc, acp, se, ir)	*(acp) = cita_wasm_alloc_enough_pattern(b, nc, *(acp), se, ir, 0, __FILE_NAME__, __func__, __LINE__)
+    // The usual case, a buffer already big enough, is only a comparison where alloc_enough() is used, the function being called to grow it
+    static inline size_t cita_wasm_alloc_enough_inline(void **buffer, size_t needed_count, size_t alloc_count, size_t size_elem, double inc_ratio, uint8_t pattern, const char *filename, const char *func, int line)
+    {
+      // Grow only when the current capacity is insufficient
+      if (needed_count <= alloc_count)
+        return alloc_count;
+      return cita_wasm_alloc_enough_pattern(buffer, needed_count, alloc_count, size_elem, inc_ratio, pattern, filename, func, line);
+    }
+    #define alloc_enough(b, nc, acp, se, ir)	*(acp) = cita_wasm_alloc_enough_inline(b, nc, *(acp), se, ir, 0, __FILE_NAME__, __func__, __LINE__)
 
     extern const char *cita_get_filename(const char *path);
     extern char input_info[60];

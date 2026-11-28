@@ -37,7 +37,15 @@
   #define arena_realloc(a,p,s) cita_arena_realloc((a), (p), (s), __FILE_NAME__, __func__, __LINE__)
   
   extern size_t cita_arena_alloc_enough_pattern(cita_arena_t *arena, CITA_ADDR_TYPE *buffer_addr, size_t needed_count, size_t alloc_count, size_t size_elem, double inc_ratio, uint8_t pattern, const char *filename, const char *func, int line);
-  #define arena_alloc_enough(a, b, nc, acp, se, ir)	*(acp) = cita_arena_alloc_enough_pattern(a, b, nc, *(acp), se, ir, 0, __FILE_NAME__, __func__, __LINE__)
+  // The usual case, a buffer already big enough, is only a comparison where arena_alloc_enough() is used, the function being called to grow it
+  static inline size_t cita_arena_alloc_enough_inline(cita_arena_t *arena, CITA_ADDR_TYPE *buffer_addr, size_t needed_count, size_t alloc_count, size_t size_elem, double inc_ratio, uint8_t pattern, const char *filename, const char *func, int line)
+  {
+    // Grow only when the current capacity is insufficient
+    if (needed_count <= alloc_count)
+      return alloc_count;
+    return cita_arena_alloc_enough_pattern(arena, buffer_addr, needed_count, alloc_count, size_elem, inc_ratio, pattern, filename, func, line);
+  }
+  #define arena_alloc_enough(a, b, nc, acp, se, ir)	*(acp) = cita_arena_alloc_enough_inline(a, b, nc, *(acp), se, ir, 0, __FILE_NAME__, __func__, __LINE__)
 
   extern size_t cita_arena_get_min_size(cita_arena_t *arena);
 
