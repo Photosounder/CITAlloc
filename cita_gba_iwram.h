@@ -105,56 +105,56 @@ static uint16_t cita_gba_iw_address(const void *ptr)
 #define memcpy cita_gba_iw_memcpy
 #define memset cita_gba_iw_memset
 
-#define cita_malloc cita_gba_iw_core_malloc
-#define cita_free cita_gba_iw_core_free
-#define cita_calloc cita_gba_iw_core_calloc
-#define cita_realloc cita_gba_iw_core_realloc
-#define cita_table_find_buffer cita_gba_iw_table_find_buffer
-#define cita_find_end_addr cita_gba_iw_find_end_addr
+#define cita_elem_resize cita_gba_iw_elem_resize
 #define cita_inc_event_counter cita_gba_iw_inc_event_counter
 #define cita_align_up cita_gba_iw_align_up
+#define cita_size_fits cita_gba_iw_size_fits
 #define cita_free_space_after cita_gba_iw_free_space_after
-#define cita_range_after_space cita_gba_iw_range_after_space
-#define cita_erase_to_mem_end cita_gba_iw_erase_to_mem_end
-#define cita_free_core cita_gba_iw_free_core
-#define cita_gap_init_elem cita_gba_iw_gap_init_elem
+#define cita_erase_unused cita_gba_iw_erase_unused
 #define cita_gap_is_boundary cita_gba_iw_gap_is_boundary
 #define cita_gap_span_start cita_gba_iw_gap_span_start
 #define cita_gap_span_end cita_gba_iw_gap_span_end
 #define cita_gap_rebuild_span cita_gba_iw_gap_rebuild_span
-#define cita_gap_refresh cita_gba_iw_gap_refresh
-#define cita_gap_first_at_or_after cita_gba_iw_gap_first_at_or_after
-#define cita_gap_next_linked cita_gba_iw_gap_next_linked
-#define cita_gap_find_free_space cita_gba_iw_gap_find_free_space
-#define cita_map_rebuild_range cita_gba_iw_map_rebuild_range
+#define cita_gap_from cita_gba_iw_gap_from
+#define cita_gap_next cita_gba_iw_gap_next
+#define cita_map_cell cita_gba_iw_map_cell
+#define cita_map_count_for cita_gba_iw_map_count_for
+#define cita_map_cell_addr cita_gba_iw_map_cell_addr
 #define cita_map_space_value cita_gba_iw_map_space_value
-#define cita_map_cell_range cita_gba_iw_map_cell_range
-#define cita_map_init_cells cita_gba_iw_map_init_cells
-#define cita_map_addr_cells cita_gba_iw_map_addr_cells
-#define cita_map_include_range cita_gba_iw_map_include_range
-#define cita_map_include_addr_range cita_gba_iw_map_include_addr_range
-#define cita_map_include_elem cita_gba_iw_map_include_elem
-#define cita_map_include_free_space_after cita_gba_iw_map_include_free_space_after
-#define cita_map_include_moved_elem cita_gba_iw_map_include_moved_elem
+#define cita_map_mark cita_gba_iw_map_mark
+#define cita_map_set_count cita_gba_iw_map_set_count
 #define cita_map_ensure_capacity cita_gba_iw_map_ensure_capacity
-#define cita_map_count_for_mem_end cita_gba_iw_map_count_for_mem_end
-#define cita_find_payload_end_addr cita_gba_iw_find_payload_end_addr
-#define cita_map_count_for_payload_end cita_gba_iw_map_count_for_payload_end
-#define cita_shrink_map cita_gba_iw_shrink_map
-#define cita_map_set_elem_range cita_gba_iw_map_set_elem_range
-#define cita_map_index_is_live cita_gba_iw_map_index_is_live
-#define cita_map_find_rebuild_start cita_gba_iw_map_find_rebuild_start
-#define cita_map_next_cell_index cita_gba_iw_map_next_cell_index
-#define cita_map_next_gap_index cita_gba_iw_map_next_gap_index
-#define cita_map_rebuild_free_spaces cita_gba_iw_map_rebuild_free_spaces
-#define cita_map_find_free_space cita_gba_iw_map_find_free_space
-#define cita_map_update_range cita_gba_iw_map_update_range
-#define cita_shrink_new_end cita_gba_iw_shrink_new_end
+#define cita_find_elem_at cita_gba_iw_find_elem_at
+#define cita_map_rebuild cita_gba_iw_map_rebuild
+#define cita_map_update cita_gba_iw_map_update
+#define cita_gap_refresh cita_gba_iw_gap_refresh
+#define cita_elem_mark cita_gba_iw_elem_mark
+#define cita_elem_set_range cita_gba_iw_elem_set_range
+#define cita_elem_link cita_gba_iw_elem_link
+#define cita_elem_unlink cita_gba_iw_elem_unlink
+#define cita_elem_make_available cita_gba_iw_elem_make_available
+#define cita_elem_init_extra cita_gba_iw_elem_init_extra
 #define cita_enlarge_memory cita_gba_iw_enlarge_memory
-#define cita_shrink_memory cita_gba_iw_shrink_memory
 #define cita_check_links cita_gba_iw_check_links
-#define cita_check_links_internal cita_gba_iw_check_links_internal
+#define cita_find_free_space cita_gba_iw_find_free_space
+#define cita_elem_free cita_gba_iw_elem_free
+#define cita_elem_alloc cita_gba_iw_elem_alloc
+#define cita_elem_move cita_gba_iw_elem_move
+#define cita_find_payload_end_addr cita_gba_iw_find_payload_end_addr
+#define cita_map_end_after_payload cita_gba_iw_map_end_after_payload
+#define cita_shrink_map cita_gba_iw_shrink_map
+#define cita_recoverable_end cita_gba_iw_recoverable_end
+#define cita_shrink_new_end cita_gba_iw_shrink_new_end
+#define cita_shrink_memory cita_gba_iw_shrink_memory
+#define cita_table_find_buffer cita_gba_iw_table_find_buffer
+#define cita_version_add cita_gba_iw_version_add
 #define cita_table_init cita_gba_iw_table_init
+#define cita_start cita_gba_iw_start
+#define cita_free cita_gba_iw_core_free
+#define cita_malloc cita_gba_iw_core_malloc
+#define cita_calloc cita_gba_iw_core_calloc
+#define cita_realloc cita_gba_iw_core_realloc
+#define cita_find_end_addr cita_gba_iw_find_end_addr
 #define cita_table_t cita_gba_iw_table_t
 #define cita_elem_t cita_gba_iw_elem_t
 #define cita_extra_t cita_gba_iw_extra_t
@@ -166,56 +166,56 @@ static uint16_t cita_gba_iw_address(const void *ptr)
 #include "cit_alloc.h"
 #undef CITA_IMPLEMENTATION
 
-#undef cita_malloc
-#undef cita_free
-#undef cita_calloc
-#undef cita_realloc
-#undef cita_table_find_buffer
-#undef cita_find_end_addr
+#undef cita_elem_resize
 #undef cita_inc_event_counter
 #undef cita_align_up
+#undef cita_size_fits
 #undef cita_free_space_after
-#undef cita_range_after_space
-#undef cita_erase_to_mem_end
-#undef cita_free_core
-#undef cita_gap_init_elem
+#undef cita_erase_unused
 #undef cita_gap_is_boundary
 #undef cita_gap_span_start
 #undef cita_gap_span_end
 #undef cita_gap_rebuild_span
-#undef cita_gap_refresh
-#undef cita_gap_first_at_or_after
-#undef cita_gap_next_linked
-#undef cita_gap_find_free_space
-#undef cita_map_rebuild_range
+#undef cita_gap_from
+#undef cita_gap_next
+#undef cita_map_cell
+#undef cita_map_count_for
+#undef cita_map_cell_addr
 #undef cita_map_space_value
-#undef cita_map_cell_range
-#undef cita_map_init_cells
-#undef cita_map_addr_cells
-#undef cita_map_include_range
-#undef cita_map_include_addr_range
-#undef cita_map_include_elem
-#undef cita_map_include_free_space_after
-#undef cita_map_include_moved_elem
+#undef cita_map_mark
+#undef cita_map_set_count
 #undef cita_map_ensure_capacity
-#undef cita_map_count_for_mem_end
-#undef cita_find_payload_end_addr
-#undef cita_map_count_for_payload_end
-#undef cita_shrink_map
-#undef cita_map_set_elem_range
-#undef cita_map_index_is_live
-#undef cita_map_find_rebuild_start
-#undef cita_map_next_cell_index
-#undef cita_map_next_gap_index
-#undef cita_map_rebuild_free_spaces
-#undef cita_map_find_free_space
-#undef cita_map_update_range
-#undef cita_shrink_new_end
+#undef cita_find_elem_at
+#undef cita_map_rebuild
+#undef cita_map_update
+#undef cita_gap_refresh
+#undef cita_elem_mark
+#undef cita_elem_set_range
+#undef cita_elem_link
+#undef cita_elem_unlink
+#undef cita_elem_make_available
+#undef cita_elem_init_extra
 #undef cita_enlarge_memory
-#undef cita_shrink_memory
 #undef cita_check_links
-#undef cita_check_links_internal
+#undef cita_find_free_space
+#undef cita_elem_free
+#undef cita_elem_alloc
+#undef cita_elem_move
+#undef cita_find_payload_end_addr
+#undef cita_map_end_after_payload
+#undef cita_shrink_map
+#undef cita_recoverable_end
+#undef cita_shrink_new_end
+#undef cita_shrink_memory
+#undef cita_table_find_buffer
+#undef cita_version_add
 #undef cita_table_init
+#undef cita_start
+#undef cita_free
+#undef cita_malloc
+#undef cita_calloc
+#undef cita_realloc
+#undef cita_find_end_addr
 #undef cita_table_t
 #undef cita_elem_t
 #undef cita_extra_t

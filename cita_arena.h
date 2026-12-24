@@ -143,7 +143,7 @@ void cita_arena_free(cita_arena_t *arena, CITA_ADDR_TYPE buffer_addr, const char
 {
 	cita_arena_global = arena;
 	ct = (cita_table_t *) cita_arena_global->mem;
-	cita_free(CITA_PTR(buffer_addr));
+	cita_free(buffer_addr ? CITA_PTR(buffer_addr) : NULL);
 }
 
 CITA_ADDR_TYPE cita_arena_calloc(cita_arena_t *arena, size_t nmemb, size_t size, const char *filename, const char *func, int line)
@@ -163,7 +163,7 @@ CITA_ADDR_TYPE cita_arena_realloc(cita_arena_t *arena, CITA_ADDR_TYPE buffer_add
 	ct = (cita_table_t *) cita_arena_global->mem;
 	int clear_info = (cita_input_info == NULL);
 	ADD_CITA_INFO
-	void *new_ptr = cita_realloc(CITA_PTR(buffer_addr), size);
+	void *new_ptr = cita_realloc(buffer_addr ? CITA_PTR(buffer_addr) : NULL, size);
 	if (clear_info) cita_input_info = NULL;
 	return CITA_ADDR(new_ptr);
 }
@@ -183,7 +183,7 @@ size_t cita_arena_alloc_enough_pattern(cita_arena_t *arena, CITA_ADDR_TYPE *buff
 		// Try realloc to the new larger size
 		int clear_info = (cita_input_info == NULL);
 		ADD_CITA_INFO
-		p = cita_realloc(CITA_PTR(*buffer_addr), newsize * size_elem);
+		p = cita_realloc(*buffer_addr ? CITA_PTR(*buffer_addr) : NULL, newsize * size_elem);
 		if (clear_info) cita_input_info = NULL;
 
 		if (p == NULL)
